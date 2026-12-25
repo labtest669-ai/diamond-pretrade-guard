@@ -1,0 +1,6 @@
+name: diamond-pretrade-guard
+version: 1.0.0
+description: Checks the Base token your agent is about to buy with Diamond, stops a buy Diamond rates critical and asks you on high. It never checks a token being sold, never blocks when it cannot tell buy from sell, and sends only token addresses, never wallet fields. It reads contract controls, copied names, claim-link names and whether the token has a market; it does not detect honeypots or hidden sell taxes. Free daily allowance, no wallet key, no payment code.
+author: Diamond
+provides_hooks:
+  - pre_tool_call
