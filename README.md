@@ -6,6 +6,17 @@ Check a Base token’s contract controls, name and market activity before a swap
 
 Choose **Use example** for Wrapped Ether on Base, then **Run free check**. To check your own token, enter only its public contract address. A low score does not establish that a token is safe or sellable.
 
+## Checking a flash loan on Base?
+
+[Diamond Flash Loan Preflight](flash-loan/) checks Aave V3 liquidity, the current fee and estimated repayment for USDC, WETH or cbBTC. Run it separately with Node.js 22 or later. The preflight is free and works without a wallet.
+
+```sh
+node flash-loan/preflight.mjs --asset USDC --amount 10000 --demo
+node flash-loan/preflight.mjs --asset USDC --amount 10000
+```
+
+The first example is offline. The second reads Base and prints JSON. For a public token or address along your route, [compare three optional reports](https://diamond.btc-intel.workers.dev/quickstart#flash-loan) at 0.10 USDC each. A separate purchase always needs approval. A snapshot cannot predict execution or profit.
+
 ## Need another result?
 
 After the free allowance runs out, choose a report below. Each listed report costs **0.10 USDC on Base**. Preview a sample, select **Review price** and check the current quote. Only approve a wallet payment if the product and amount match what you want. An individual report does not refill the plugin’s free allowance.

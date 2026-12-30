@@ -1,0 +1,102 @@
+{
+  "name": "Diamond Flash Loan Preflight",
+  "id": "diamond-flash-loan-preflight",
+  "version": "1.0.0",
+  "description": "Check Aave V3 flashLoanSimple liquidity, premium and repayment on Base. Request one optional Diamond quote for a public address or token.",
+  "runtime": "Node.js >=22",
+  "entrypoint": "preflight.mjs",
+  "protocol": "Aave V3",
+  "network": "eip155:8453",
+  "actions": [
+    "eth_chainId",
+    "eth_getBlockByNumber",
+    "eth_call",
+    "optional unsigned GET"
+  ],
+  "can_sign": false,
+  "can_pay": false,
+  "can_borrow": false,
+  "price_usdc": "0",
+  "schema": "diamond.flash-loan.v1",
+  "assets": [
+    {
+      "symbol": "USDC",
+      "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "decimals": 6
+    },
+    {
+      "symbol": "WETH",
+      "address": "0x4200000000000000000000000000000000000006",
+      "decimals": 18
+    },
+    {
+      "symbol": "cbBTC",
+      "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "decimals": 8
+    }
+  ],
+  "required": [
+    "--asset",
+    "--amount"
+  ],
+  "optional": [
+    [
+      "--demo"
+    ],
+    [
+      "--quote",
+      "--target"
+    ]
+  ],
+  "example_argv": [
+    "node",
+    "preflight.mjs",
+    "--asset",
+    "USDC",
+    "--amount",
+    "10000",
+    "--demo"
+  ],
+  "exits": {
+    "0": "demo or within_snapshot_limits",
+    "1": "unknown",
+    "2": "blocked",
+    "3": "report_unavailable"
+  },
+  "buyer_guide": "https://diamond.btc-intel.workers.dev/quickstart#flash-loan",
+  "reports": [
+    {
+      "product": "token_check",
+      "input": "token",
+      "purpose": "Contract controls on a Base token used along the route",
+      "requires_separate_approval": true,
+      "price_usdc": "0.10",
+      "protocol": "x402 v2 exact",
+      "amount_atomic": "100000",
+      "checkout": "https://diamond.btc-intel.workers.dev/checkout?product=token_check&ref=flashloan",
+      "price_lookup": "https://diamond.btc-intel.workers.dev/api/offers?product=token_check&max_usdc=0.10"
+    },
+    {
+      "product": "evm_screen",
+      "input": "evm_address",
+      "purpose": "Public sanctions-list indicators for an EVM address",
+      "requires_separate_approval": true,
+      "price_usdc": "0.10",
+      "protocol": "x402 v2 exact",
+      "amount_atomic": "100000",
+      "checkout": "https://diamond.btc-intel.workers.dev/checkout?product=evm_screen&ref=flashloan",
+      "price_lookup": "https://diamond.btc-intel.workers.dev/api/offers?product=evm_screen&max_usdc=0.10"
+    },
+    {
+      "product": "token_risk",
+      "input": "token",
+      "purpose": "Market activity and risk findings for a Base token",
+      "requires_separate_approval": true,
+      "price_usdc": "0.10",
+      "protocol": "x402 v2 exact",
+      "amount_atomic": "100000",
+      "checkout": "https://diamond.btc-intel.workers.dev/checkout?product=token_risk&ref=flashloan",
+      "price_lookup": "https://diamond.btc-intel.workers.dev/api/offers?product=token_risk&max_usdc=0.10"
+    }
+  ]
+}
